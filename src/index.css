@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --helios-green: #00ff80;
+    --helios-green-dim: rgba(0, 255, 128, 0.1);
+    --helios-black: #000000;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-black text-white antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  ::selection {
+    background: rgba(0, 255, 128, 0.3);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .glow-text {
+    text-shadow: 
+      0 0 10px rgba(0, 255, 128, 0.5),
+      0 0 20px rgba(0, 255, 128, 0.3),
+      0 0 40px rgba(0, 255, 128, 0.1);
+  }
+
+  .glow-box {
+    box-shadow: 
+      0 0 20px rgba(0, 255, 128, 0.2),
+      0 0 40px rgba(0, 255, 128, 0.1),
+      inset 0 0 20px rgba(0, 255, 128, 0.05);
+  }
+
+  .glass-panel {
+    @apply bg-black/50 backdrop-blur-md border border-white/10;
+  }
+
+  .terminal-text {
+    @apply font-mono text-xs tracking-wider text-white/60;
+  }
+
+  .btn-helios {
+    @apply px-6 py-3 border border-[#00ff80]/50 bg-transparent text-[#00ff80] font-mono text-xs tracking-[0.2em] uppercase 
+           hover:bg-[#00ff80]/10 hover:shadow-[0_0_30px_rgba(0,255,128,0.3)] transition-all duration-500;
+  }
+}
+
+@layer utilities {
+  .text-gradient-green {
+    @apply bg-gradient-to-r from-[#00ff80] to-[#00cc66] bg-clip-text text-transparent;
+  }
+
+  .border-glow {
+    border-color: rgba(0, 255, 128, 0.3);
+    box-shadow: 0 0 10px rgba(0, 255, 128, 0.1);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 128, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 128, 0.5);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes glitch {
+  0% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(92% 0 1% 0); transform: translate(2px, -2px); }
+  40% { clip-path: inset(43% 0 1% 0); transform: translate(-2px, 2px); }
+  60% { clip-path: inset(25% 0 58% 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(54% 0 7% 0); transform: translate(-2px, 2px); }
+  100% { clip-path: inset(58% 0 43% 0); transform: translate(2px, -2px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
